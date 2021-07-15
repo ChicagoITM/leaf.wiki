@@ -3,7 +3,7 @@ The official installation instructions for the Leaf application can be found at 
 A video walkthrough of the University of Chicago's installation and deployment process is available at [Box.com](https://uchicago.box.com/s/ukz9y3dmkanpt4ovx6f249pkesa3hel2).  See below for a transcribed checklist of the implementation steps.
 
 #### From a workstation or other appropriate machine:
-1. Retrieve application source code from GitHub to local path: `git clone https://github.com/uwrit/leaf.git`
+1. Retrieve application source code from GitHub to local path: `git clone https://github.com/ChicagoITM/leaf.git`
 1. Build and deploy Leaf client application in a command window from the `src/ui-client` folder
    1. Install Leaf client dependencies: `npm install`
    1. Build Leaf client: `npm run build`
