@@ -55,4 +55,4 @@ A video walkthrough of the University of Chicago's installation and deployment p
 
 #### Leaf Application Database:
 1. For a new installation, execute the SQL scripts in the `src/db/build` folder: `LeafDB.Schema.sql` and `LeadDB.Init.sql`
-1. If upgrading and the Leaf application database already exists then execute the SQL scripts in the `src/db/migration` folder in order of increasing version number to match the Leaf version installed.
+1. If upgrading an existing instance where the Leaf application database already exists then execute the SQL scripts in the `src/db/migration` folder in order of increasing version number to match the Leaf version installed.
