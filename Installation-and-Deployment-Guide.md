@@ -4,6 +4,7 @@ A video walkthrough of the University of Chicago's installation and deployment p
 
 #### From a workstation or other appropriate machine:
 1. Retrieve application source code from GitHub to local path: `git clone https://github.com/ChicagoITM/leaf.git`
+1. Customize the attestation confirmation text as needed: src/ui-client/src/components/Attestation/StandardAttestationConfirmation.tsx
 1. Build and deploy Leaf client application in a command window from the `src/ui-client` folder
    1. Install Leaf client dependencies: `npm install`
    1. Build Leaf client: `npm run build`
