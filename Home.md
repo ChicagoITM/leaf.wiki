@@ -1,0 +1,3 @@
+Leaf is an open-source cohort discovery tool developed by the University of Washington.  The ITM Leaf implementation goal is to eventually support the ability for a user at any partner institution to perform a federation-spanning query of all participating partner clinical databases.  More information about the ITM and Leaf are available at [https://chicagoitm.org](https://chicagoitm.org) and [https://github.com/uwrit/leaf/wiki](https://github.com/uwrit/leaf/wiki) respectively.
+
+An installation and deployment guide for IT staff looking for technical assistance is available at [https://github.com/ChicagoITM/leaf/wiki/Installation-and-Deployment-Guide](https://github.com/ChicagoITM/leaf/wiki/Installation-and-Deployment-Guide).
