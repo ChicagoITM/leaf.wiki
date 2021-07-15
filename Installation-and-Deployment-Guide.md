@@ -3,21 +3,27 @@ The official installation instructions for the Leaf application can be found at 
 A video walkthrough of the University of Chicago's installation and deployment process is available at [Box.com](https://uchicago.box.com/s/ukz9y3dmkanpt4ovx6f249pkesa3hel2).  See below for a transcribed checklist of the implementation steps.
 
 #### From a workstation or other appropriate machine:
-1. Retrieve application source code from GitHub to local path: `git clone https://github.com/ChicagoITM/leaf.git`
+1. Retrieve application source code from GitHub to local path:
+   1. If installing a new instance: `git clone https://github.com/ChicagoITM/leaf.git`
+   1. If upgrading an existing instance: `git pull https://github.com/ChicagoITM/leaf.git`
 1. Customize the attestation confirmation text as needed: src/ui-client/src/components/Attestation/StandardAttestationConfirmation.tsx
 1. Build and deploy Leaf client application in a command window from the `src/ui-client` folder
    1. Install Leaf client dependencies: `npm install`
    1. Build Leaf client: `npm run build`
    1. Copy Leaf client files in `src/ui-client/build` to web docs folder on Leaf client application host server
+1. Build and deploy Leaf API application in a command window from the `src/server` folder:
+   1. Build deployment files: `dotnet publish -o "publish" -c Debug -r win-x64 API`
+   1. The previous step should have created the Leaf API files and copied them to the `src/server/publish` folder.
+      1. If installing a new instance: customize the `src/server/publish/appsettings.json` configuration file as needed for your particular instance/institution.
+      1. If upgrading an existing instance: make a copy of the existing appsettings.json configuration file on the Leaf API application host server and compare to the newly created file `src/server/publish/appsettings.json` for any differences.
+   1. Copy the Leaf API files in `src/server/publish` to the web docs folder (or /leafapi application sub-directory) on the Leaf API application host server.  If upgrading an existing instance, take care not to overwrite the existing appsettings.json configuration file.
+1. If upgrading an existing instance, the Leaf application code update is now complete.  Follow the instructions in the 'Leaf Application Database' section below to update the Leaf application database and complete the upgrade.
 1. Create Leaf JWT certificate and key
    1. Download and install OpenSSL; Windows binaries are available at https://slproweb.com/products/Win32OpenSSL.html
    1. Replace 'dev.leaf.tld' in the first command below with something appropriate for your instance such as 'leaf.example.edu', and replace <password> with an appropriate password in the second command.
    1. `openssl req -nodes -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 3650 -subj "/CN=urn:leaf:issuer:dev.leaf.tld"`
    1. `openssl pkcs12 -in cert.pem -inkey key.pem -export -out leaf.pfx -password pass:<password>`
-1. Copy the JWT files to a folder on the Leaf API host server outside of the web document path
-1. Build and deploy Leaf API application in a command window from the `src/server` folder:
-   1. Build deployment files: `dotnet publish -o "publish" -c Debug -r win-x64 API`
-   1. Copy the Leaf API files now present in `src/server/publish` to the web docs folder (or /leafapi application sub-directory) on the Leaf API application host server
+1. Copy the JWT files to a folder on the Leaf API host server outside of the web document path Leaf API application host server
 
 #### From the Leaf client application host server:
 1. Open IIS Manager
