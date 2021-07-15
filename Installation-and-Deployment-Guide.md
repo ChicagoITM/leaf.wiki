@@ -13,7 +13,7 @@ A video walkthrough of the University of Chicago's installation and deployment p
    1. Copy Leaf client files in `src/ui-client/build` to web docs folder on Leaf client application host server
 1. Build and deploy Leaf API application in a command window from the `src/server` folder:
    1. Build deployment files: `dotnet publish -o "publish" -c Debug -r win-x64 API`
-   1. The previous step should have created the Leaf API files and copied them to the `src/server/publish` folder.
+   1. The `dotnet publish ...` command should have created the Leaf API files in the `src/server/publish` folder.
       1. If installing a new instance: customize the `src/server/publish/appsettings.json` configuration file as needed for your particular instance/institution.
       1. If upgrading an existing instance: make a copy of the existing appsettings.json configuration file on the Leaf API application host server and compare to the newly created file `src/server/publish/appsettings.json` for any differences.
    1. Copy the Leaf API files in `src/server/publish` to the web docs folder (or /leafapi application sub-directory) on the Leaf API application host server.  If upgrading an existing instance, take care not to overwrite the existing appsettings.json configuration file.
