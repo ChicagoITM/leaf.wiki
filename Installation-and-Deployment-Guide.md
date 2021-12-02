@@ -1,6 +1,6 @@
 The official installation instructions for the Leaf application can be found at [https://leafdocs.rit.uw.edu](https://leafdocs.rit.uw.edu).
 
-A video walkthrough of the University of Chicago's installation and deployment process is available at [Box.com](https://uchicago.box.com/s/ukz9y3dmkanpt4ovx6f249pkesa3hel2).  See below for a transcribed checklist of the implementation steps.
+A video walkthrough of the University of Chicago's installation and deployment process is available at [Box.com](https://uchicago.box.com/s/ukz9y3dmkanpt4ovx6f249pkesa3hel2). See below for a transcribed checklist of the implementation steps. Please be sure to follow [Step 5](https://github.com/ChicagoITM/leaf/wiki/Installation-and-Deployment-Guide/_edit#from-the-leaf-client-application-host-server) of the Leaf Client Application server configuration to ensure that Application Request Routing IIS module is properly installed and configured as **this step isn't covered in the video**.
 
 #### From a workstation or other appropriate machine:
 1. Retrieve application source code from GitHub to local path:
@@ -30,6 +30,8 @@ A video walkthrough of the University of Chicago's installation and deployment p
 1. Create a new application pool for the Leaf client application
 1. Create a web site for the Leaf client application
 1. Add https binding with appropriate SSL certificate
+1. Install Application Request Routing module if needed: [https://www.iis.net/downloads/microsoft/application-request-routing](https://www.iis.net/downloads/microsoft/application-request-routing)
+   1. After installation, tick the 'Enable proxy' checkbox within the 'Server Proxy Settings...' Action for the module, leaving the remaining values defaulted.
 1. Install URL Rewrite module if needed: [https://www.iis.net/downloads/microsoft/url-rewrite](https://www.iis.net/downloads/microsoft/url-rewrite)
 1. Add URL Rewrite rule:
    1. Rule Template: `Inbound rules` => `Blank rule`
